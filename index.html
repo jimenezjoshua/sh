@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>alexia stinks</title>
+
+  <style>
+    body {
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      text-align: center;
+      margin-top: 200px;
+      background-image: url('cat.jpg'); /* your first image */
+      background-size: cover;            /* fills screen */
+      background-repeat: no-repeat;      /* no tiling */
+      background-position: center;       /* centers the image */
+      background-attachment: fixed;      /* stays fixed when scrolling */
+      overflow: hidden;
+}
+
+
+    #container {
+      background: rgba(253, 125, 219, 0.9); /* semi-transparent so background shows */
+      padding: 20px;
+      width: 80%;          /* container width scales with the viewport */
+      max-width: 850px;    /* optional: don’t let it get too wide */
+      min-width: 300px;    /* optional: don’t let it get too small */
+      margin: auto;        /* centers it horizontally */
+      border-radius: 20px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    button {
+      padding: 20px 25px;
+      font-size: 20px;
+      margin: 35px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .yes {
+      background-color: #77d07a;
+      color: white;
+      position: relative;
+      left: -220px; /* moves left 20px */
+    }
+
+    .yes2 {
+      background-color: #9364e9;
+      color: white;
+      position: relative;
+      left: -100px; /* moves left 20px */
+    }
+
+    .no {
+      background-color: #ed6e65;
+      color: white;
+      position: absolute;
+    }
+
+    .note {
+      margin-top: 40px;      /* space above the note */
+      font-size: 18px;       /* smaller than question */
+      color: #fff;           /* white text */
+      font-style: italic;    /* optional for style */
+
+}
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <h2 id="question" style="font-size:48px;">Alexia Will You Be My Valentine?</h2>
+
+    <button class="yes" onclick="handleYes()">yes</button>
+    <button class="yes2" onclick="handleYes2()">yes but in purple</button>
+    <button class="no" id="noBtn">no bc i stink</button>
+
+    <p id="note">try n click no i dare you</p>
+  </div>
+
+  <audio id="bgMusic" src="cataudio.mp3" loop></audio>
+  
+
+  <script>
+    window.addEventListener("click", function startMusic() {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.3; // optional: adjust volume
+      music.play().catch(() => {
+        console.log("Autoplay blocked, will play on interaction.");
+      });
+      window.removeEventListener("click", startMusic); // only run once
+    });
+    
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", function() {
+      const container = document.getElementById("container");
+
+      const maxX = container.offsetWidth - noBtn.offsetWidth;
+      const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+    
+    window.addEventListener("load", function() {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.3; // optional: lower the volume
+      music.play().catch(() => {
+        console.log("Autoplay blocked, music will play on first interaction.");
+      });
+    });
+
+    function handleYes() {
+      document.body.style.backgroundImage = "url('cat2.jpg')";
+      document.body.style.backgroundSize = "cover";       // fills screen
+      document.body.style.backgroundRepeat = "no-repeat"; // prevents duplication
+      document.body.style.backgroundPosition = "center";  // centers image
+      document.body.style.backgroundAttachment = "fixed"; 
+      document.getElementById("container").innerHTML =
+        "<h2>YAAAAAAAAAY GOOD CHOICE (u still stink breh) ❤️</h2>";
+    }
+
+    function handleYes2() {
+      document.body.style.backgroundImage = "url('cat2.jpg')";
+      document.body.style.backgroundSize = "cover";       // fills screen
+      document.body.style.backgroundRepeat = "no-repeat"; // prevents duplication
+      document.body.style.backgroundPosition = "center";  // centers image
+      document.body.style.backgroundAttachment = "fixed";
+      document.getElementById("container").innerHTML =
+        "<h2>YAAAAAAAAAY GOOD CHOICE (u still stink breh) ❤️</h2>";
+    }
+  </script>
+
+</body>
+</html>
